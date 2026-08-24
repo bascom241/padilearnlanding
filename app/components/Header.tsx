@@ -14,12 +14,10 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="flex items-center">
           <Image
-            src="/logo.png"
+            src="/image.png"
             alt="Padilearn"
-            width={140}
+            width={100}
             height={40}
-            className="logo-on-light h-6 w-auto"
-            priority
           />
         </a>
 
