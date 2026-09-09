@@ -9,7 +9,6 @@ import {
   MessageCircle,
   ShieldCheck,
   Volume2,
-  VolumeX,
 } from "lucide-react";
 
 // --- DATA DEFINITION ---
@@ -84,7 +83,6 @@ const values = [
 // --- COMPONENT ---
 export function ValueGrid() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
-  // Tracks which card index currently has audio enabled
   const [audioIndex, setAudioIndex] = useState<number | null>(null);
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -111,12 +109,6 @@ export function ValueGrid() {
       });
 
       setActiveIndex(closestIndex);
-
-      // If the currently playing audio card goes out of view, turn off its audio
-      if (audioIndex !== null && closestIndex !== audioIndex) {
-        // Optional: uncomment if you want audio to cut off immediately when scrolling to a different card
-        // setAudioIndex(null);
-      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -125,14 +117,13 @@ export function ValueGrid() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [audioIndex]);
+  }, []);
 
-  // Handle clicking the floating icon to toggle audio
   const handleIconToggleAudio = (index: number) => {
     if (audioIndex === index) {
-      setAudioIndex(null); // Mute
+      setAudioIndex(null);
     } else {
-      setAudioIndex(index); // Unmute this specific card
+      setAudioIndex(index);
     }
   };
 
@@ -169,14 +160,15 @@ export function ValueGrid() {
               className={`
                 sticky
                 top-8
-                min-h-[600px]
+                min-h-[550px]
+                sm:min-h-[600px]
                 overflow-hidden
                 rounded-[24px]
                 border
                 border-black/[0.06]
                 bg-[#fafafa]
                 shadow-[0_12px_50px_rgba(0,0,0,0.10)]
-                ${index !== 0 ? "-mt-24" : ""}
+                ${index !== 0 ? "-mt-16 sm:-mt-24" : ""}
               `}
               style={{
                 zIndex: index + 1,
@@ -185,7 +177,8 @@ export function ValueGrid() {
               <div
                 className={`
                   grid
-                  min-h-[600px]
+                  min-h-[550px]
+                  sm:min-h-[600px]
                   grid-cols-1
                   lg:grid-cols-2
                   ${value.reverse ? "lg:[&>*:first-child]:order-2" : ""}
@@ -199,15 +192,15 @@ export function ValueGrid() {
                     flex
                     flex-col
                     justify-center
-                    px-8
-                    py-16
+                    px-6
+                    py-10
                     sm:px-12
                     lg:px-14
                     xl:px-16
                     ${value.reverse ? "lg:order-2" : "lg:order-1"}
                   `}
                 >
-                  <div className="mb-6 flex items-center gap-3">
+                  <div className="mb-4 sm:mb-6 flex items-center gap-3">
                     <div className="flex h-5 w-5 items-center justify-center">
                       <span
                         className="block h-3 w-3 rotate-45 rounded-[2px]"
@@ -220,23 +213,23 @@ export function ValueGrid() {
                   </div>
 
                   <span
-                    className="mb-5 text-[28px] font-semibold tracking-[-0.04em]"
+                    className="mb-3 sm:mb-5 text-[24px] sm:text-[28px] font-semibold tracking-[-0.04em]"
                     style={{ color: value.color }}
                   >
                     {value.title}
                   </span>
 
-                  <h3 className="max-w-[510px] text-[42px] font-semibold leading-[1.07] tracking-[-0.055em] text-black sm:text-[48px] lg:text-[52px]">
+                  <h3 className="max-w-[510px] text-[34px] sm:text-[42px] lg:text-[52px] font-semibold leading-[1.07] tracking-[-0.055em] text-black">
                     {value.heading}
                   </h3>
 
-                  <p className="mt-6 max-w-[510px] text-[18px] leading-[1.55] tracking-[-0.02em] text-[#777] sm:text-[20px]">
+                  <p className="mt-4 sm:mt-6 max-w-[510px] text-[16px] sm:text-[18px] lg:text-[20px] leading-[1.55] tracking-[-0.02em] text-[#777]">
                     {value.description}
                   </p>
 
                   <Link
                     href="/docs"
-                    className="group mt-8 inline-flex w-fit items-center gap-2 text-[15px] font-semibold"
+                    className="group mt-6 sm:mt-8 inline-flex w-fit items-center gap-2 text-[15px] font-semibold"
                     style={{ color: value.color }}
                   >
                     Learn more
@@ -250,28 +243,29 @@ export function ValueGrid() {
                 <div
                   className={`
                     relative
-                    min-h-[450px]
+                    min-h-[350px]
+                    sm:min-h-[450px]
                     overflow-hidden
                     lg:min-h-[600px]
                     ${value.reverse ? "lg:order-1" : "lg:order-2"}
                   `}
                 >
-                  {/* DECORATIVE RINGS */}
+                  {/* DECORATIVE RINGS (Scaled down on mobile via Tailwind utility classes) */}
                   <div
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] sm:h-[520px] sm:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all"
                     style={{ borderColor: value.ringColor }}
                   />
                   <div
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-[270px] w-[270px] sm:h-[430px] sm:w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all"
                     style={{ borderColor: value.ringColor }}
                   />
                   <div
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[220px] sm:h-[340px] sm:w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all"
                     style={{ borderColor: value.ringColor }}
                   />
 
-                  {/* MEDIA CONTAINER */}
-                  <div className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-black shadow-lg">
+                  {/* MEDIA CONTAINER (220px on mobile, 340px on desktop) */}
+                  <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] sm:h-[340px] sm:w-[340px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-black shadow-lg">
                     {isVideo ? (
                       <ManagedVideo
                         src={value.screenshot}
@@ -291,25 +285,31 @@ export function ValueGrid() {
                   <div
                     onClick={() => isVideo && handleIconToggleAudio(index)}
                     className={`
-                      absolute left-[10%] top-[68%] flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-transform
+                      absolute left-[12%] sm:left-[10%] top-[65%] sm:top-[68%] flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full shadow-lg transition-transform
                       ${isVideo ? "cursor-pointer hover:scale-110 active:scale-95" : ""}
                     `}
                     style={{ backgroundColor: value.color }}
-                    title={isVideo ? (hasAudio ? "Mute audio" : "Play audio") : undefined}
+                    title={
+                      isVideo
+                        ? hasAudio
+                          ? "Mute audio"
+                          : "Play audio"
+                        : undefined
+                    }
                   >
-                    <Icon size={20} color="#ffffff" strokeWidth={2.25} />
+                    <Icon size={18} color="#ffffff" strokeWidth={2.25} />
                   </div>
 
-                  {/* Optional indicator badge showing sound status when active */}
+                  {/* Sound indicator badge */}
                   {isVideo && hasAudio && (
-                    <div className="absolute left-[10%] top-[82%] flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm animate-pulse">
+                    <div className="absolute left-[12%] sm:left-[10%] top-[80%] sm:top-[82%] flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[10px] sm:text-[11px] font-medium text-white backdrop-blur-sm animate-pulse">
                       <Volume2 size={12} />
                       <span>Sound On</span>
                     </div>
                   )}
 
-                  <div className="absolute right-[10%] top-[38%] flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md">
-                    <span className="text-lg text-[#999]">↗</span>
+                  <div className="absolute right-[12%] sm:right-[10%] top-[35%] sm:top-[38%] flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white shadow-md">
+                    <span className="text-base sm:text-lg text-[#999]">↗</span>
                   </div>
                 </div>
               </div>
@@ -335,7 +335,6 @@ function ManagedVideo({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Manage Play / Pause based on viewport visibility
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -348,7 +347,6 @@ function ManagedVideo({
     }
   }, [isActive]);
 
-  // Manage Mute / Unmute based on icon click state
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
