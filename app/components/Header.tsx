@@ -33,20 +33,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <Link
-            href="/login"
-            className="hidden text-sm font-bold text-brand-ink/80 hover:text-brand-ink sm:inline"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-full bg-brand-ink px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
-          >
-            Get Started
-          </Link>
-        </div>
+     
       </div>
     </header>
   );
